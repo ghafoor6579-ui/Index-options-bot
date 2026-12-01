@@ -3,6 +3,7 @@ import pandas as pd
 from datetime import datetime, date
 from strategy import generate_signal
 from paper_engine import PaperEngine
+from market_data import INDstocksMarketData
 
 st.set_page_config(page_title="Index Options Paper Bot", page_icon="📈", layout="wide")
 
