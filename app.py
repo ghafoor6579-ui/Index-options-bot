@@ -104,12 +104,13 @@ with tab1:
 
             codes = list(selected.values())
             candles_by_code = api.get_historical_candles(codes, interval="5minute", lookback_days=7)
+                with st.expander("INDstocks API diagnostics"):
+        st.json({
+            "index_mapping": index_map,
+            "historical_response": api.last_historical_debug
+        })
 
-            with st.expander("INDstocks API diagnostics"):
-         st.json({
-        "index_mapping": index_map,
-        "historical_response": api.last_historical_debug
-         })
+    
             try:
                 quotes = api.get_quotes(codes)
             except Exception:
