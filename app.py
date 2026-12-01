@@ -5,6 +5,15 @@ from strategy import generate_signal
 from paper_engine import PaperEngine
 from market_data import INDstocksMarketData
 
+from market_data import INDstocksMarketData
+
+@st.cache_resource
+def get_indstocks_client():
+    return INDstocksMarketData(
+        token=st.secrets["INDSTOCKS_TOKEN"]
+    )
+
+
 st.set_page_config(page_title="Index Options Paper Bot", page_icon="📈", layout="wide")
 
 st.markdown("""
