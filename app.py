@@ -34,6 +34,32 @@ st.warning(
 with st.sidebar:
     st.header("Bot controls")
     st.success("Paper trading is ON")
+    st.subheader("INDstocks API")
+
+try:
+    client = get_indstocks_client()
+    st.success("API token loaded")
+
+    if st.button("Test INDstocks connection"):
+        try:
+            data = client.get_quotes(["NSE_2885"])
+
+            quote = data.get("NSE_2885", {})
+
+            if "live_price" in quote:
+                st.success("Market data connected!")
+                st.metric(
+                    "Reliance live price",
+                    f"₹{quote['live_price']}"
+                )
+            else:
+                st.error("Quote response is incomplete")
+
+        except Exception as e:
+            st.error(f"API request failed: {e}")
+
+except Exception as e:
+    st.error(f"API configuration error: {e}")
     st.metric("Starting capital", "₹10,000")
     st.metric("Available paper cash", f"₹{engine.cash:,.2f}")
     st.metric("Today's realized P&L", f"₹{engine.daily_pnl:,.2f}")
