@@ -101,6 +101,9 @@ class INDstocksMarketData:
 
         response = self._get(f"/market/historical/{interval}", params=params)
         result = response.json()
+        st.write("API response status:", result.get("success"))
+st.write("API response message:", result.get("message"))
+st.write("API returned instrument codes:", list((result.get("data") or {}).keys()))
 
         if result.get("success") is not True:
             raise RuntimeError(f"Historical candle request failed: {result}")
